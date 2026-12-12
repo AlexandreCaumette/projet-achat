@@ -1,5 +1,6 @@
 import streamlit as st
 
+from projet_achat.core import config
 from projet_achat.core.simulation import simuler
 from projet_achat.ui.comparaison import afficher_comparaison
 from projet_achat.ui.graphiques import afficher_graphiques
@@ -17,6 +18,12 @@ def main():
     with st.spinner(show_time=True, text="Simulation en cours..."):
         resultats = simuler(parametres)
 
+    if resultats.taux_endettement > config.SEUIL_ENDETTEMENT:
+        st.warning(
+            f"Votre taux d'endettement de **{resultats.taux_endettement:.0%}** est supérieur au seuil recommandé par le HCFS de **{config.SEUIL_ENDETTEMENT:.0%}**.",
+            icon=":material/warning:",
+        )
+
     tab_metriques, tab_amortissement, tab_graphiques, tab_comparaison = st.tabs(
         [
             "🎯 Métriques",
@@ -27,7 +34,7 @@ def main():
     )
 
     with tab_metriques:
-        afficher_metriques(resultats)
+        afficher_metriques(resultats, parametres)
 
     with tab_amortissement:
         afficher_tableau_amortissement(resultats)

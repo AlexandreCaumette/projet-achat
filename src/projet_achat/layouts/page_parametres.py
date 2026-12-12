@@ -48,6 +48,10 @@ def main():
 
             st.session_state["afficher_resultats"] = True
 
+            st.toast(
+                "Les résultats de l'analyse sont disponibles !", icon=":material/info:"
+            )
+
     dict_parametres = {}
 
     tabs = st.tabs(
@@ -62,17 +66,11 @@ def main():
 
     parametres = Parametres.from_dict(dict_parametres)
 
-    try:
-        parametres.valider()
+    parametres.valider()
 
-        st.session_state.parametres = parametres
+    st.session_state.parametres = parametres
 
-        st.toast(
-            f"Paramètres enregistrés à {dt.datetime.now().strftime('%H:%M:%S')}",
-            icon="✅",
-        )
-
-    except Exception as error:
-        logger.error(error)
-
-        st.error(error)
+    st.toast(
+        f"Paramètres enregistrés à {dt.datetime.now().strftime('%H:%M:%S')}",
+        icon="✅",
+    )

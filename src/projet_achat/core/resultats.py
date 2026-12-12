@@ -17,6 +17,8 @@ class Resultats:
     mensualite_assurance: float
     mensualite_totale: float
     cout_total_credit: float
+    cout_total_interets: float
+    cout_total_assurance: float
 
     # Capacité
     charges_possession_mensuelles: float

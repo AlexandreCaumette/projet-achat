@@ -54,8 +54,14 @@ def simuler(p: Parametres) -> Resultats:
     mensualite_hors_assurance = float(tableau["mensualite"][0])
 
     # Calculer le coût total du crédit (dossier et garantie inclus)
+    cout_total_interets = float(tableau["interets"].sum())
+    cout_total_assurance = float(tableau["assurance"].sum())
+
     cout_total_credit = credit.cout_total_credit(
-        tableau, p.frais_dossier, p.frais_garantie
+        p.frais_dossier,
+        p.frais_garantie,
+        cout_total_interets=cout_total_interets,
+        cout_total_assurance=cout_total_assurance,
     )
 
     # Calculer les charges de possession mensuelles
@@ -85,6 +91,8 @@ def simuler(p: Parametres) -> Resultats:
         frais_notaire=frais_notaire,
         cout_total_operation=cout_total_operation,
         capital_emprunte=capital_total,
+        cout_total_interets=cout_total_interets,
+        cout_total_assurance=cout_total_assurance,
         capital_principal=capital_principal,
         ptz_montant=p.ptz_montant,
         tableau_amortissement=tableau,

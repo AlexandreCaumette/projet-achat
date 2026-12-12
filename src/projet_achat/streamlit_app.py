@@ -53,7 +53,14 @@ def main():
             "Vous voulez enregistrer vos paramètres pour les réutiliser plus tard ?"
         )
 
-        download_button.main()
+        if "parametres" in st.session_state:
+            download_button.main()
+
+        else:
+            st.warning(
+                "Il faut d'abord renseigner des paramètres avant de pouvoir les télécharger.",
+                icon=":material/warning:",
+            )
 
         st.divider()
 

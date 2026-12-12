@@ -82,8 +82,8 @@ def tableau_amortissement(
                 "mensualite": mensualite_principal,
                 "mensualite_totale": mensualite_principal + mensualite_assurance,
                 "interets": interet,
-                "capital_amorti": principal,
                 "assurance": mensualite_assurance,
+                "capital_amorti": principal,
                 "crd": max(capital_restant, 0),
             }
         )
@@ -159,23 +159,22 @@ def tableau_ptz(
 
 
 def cout_total_credit(
-    df: pl.DataFrame, frais_dossier: float = 0.0, frais_garantie: float = 0.0
+    frais_dossier: float = 0.0,
+    frais_garantie: float = 0.0,
+    cout_total_interets: float = 0.0,
+    cout_total_assurance: float = 0.0,
 ) -> float:
     """
     Calcule le coût total du crédit immobilier.
 
     Args:
-        df (pl.DataFrame): Le DataFrame contenant le tableau d'amortissement.
         frais_dossier (float, optional): Les frais de dossier. Defaults to 0.0.
         frais_garantie (float, optional): Les frais de garantie. Defaults to 0.0.
 
     Returns:
         float: Le coût total du crédit.
     """
-    somme_interets = float(df["interets"].sum())
-    somme_assurance = float(df["assurance"].sum())
-
-    return somme_interets + somme_assurance + frais_dossier + frais_garantie
+    return cout_total_interets + cout_total_assurance + frais_dossier + frais_garantie
 
 
 def fusionner_tableaux(principal: pl.DataFrame, ptz: pl.DataFrame) -> pl.DataFrame:

@@ -1,12 +1,9 @@
-import locale
-
 import plotly.graph_objects as go
 import streamlit as st
+from babel.numbers import format_currency
 
 from projet_achat.core import config
 from projet_achat.core.resultats import Resultats
-
-locale.setlocale(locale.LC_ALL, "fr_FR.UTF-8")
 
 
 def _afficher_onglet_acheter_vs_louer(resultats: Resultats) -> None:
@@ -31,14 +28,16 @@ def _afficher_onglet_acheter_vs_louer(resultats: Resultats) -> None:
     with col2:
         st.metric(
             label="Écart de patrimoine à l'horizon (Acheteur - Locataire)",
-            value=locale.currency(resultats.ecart_final, grouping=True),
+            value=format_currency(
+                resultats.ecart_final, currency="EUR", locale="fr_FR"
+            ),
             help="Positif : acheter est plus rentable que louer. Négatif : louer est plus rentable que acheter.",
         )
 
     st.caption(
-        f"À {resultats.horizon_simulation} ans, acheter vous laisse {locale.currency(resultats.ecart_final, grouping=True)} de plus (ou de moins) que louer."
+        f"À {resultats.horizon_simulation} ans, acheter vous laisse {format_currency(resultats.ecart_final, currency='EUR', locale='fr_FR')} de plus (ou de moins) que louer."
         if resultats.ecart_final >= 0
-        else f"À {resultats.horizon_simulation} ans, acheter vous laisse {locale.currency(resultats.ecart_final, grouping=True)} de moins que louer."
+        else f"À {resultats.horizon_simulation} ans, acheter vous laisse {format_currency(resultats.ecart_final, currency='EUR', locale='fr_FR')} de moins que louer."
     )
 
     st.caption(
