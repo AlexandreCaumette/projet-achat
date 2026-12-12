@@ -12,8 +12,6 @@ def main() -> dict[str, float]:
     Horizon de revente (dans N années) et frais de revente
     """
 
-    st.subheader("5. Hypothèses d'évolution")
-
     evolution_prix_bien = st.slider(
         "Évolution annuelle du prix du bien",
         min_value=-0.3,

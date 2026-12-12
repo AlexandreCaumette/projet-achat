@@ -1,8 +1,10 @@
+import datetime as dt
+
 import streamlit as st
 from loguru import logger
 
 from projet_achat.core.parametres import Parametres
-from projet_achat.ui import (
+from projet_achat.ui.forms import (
     formulaire_bien,
     formulaire_evolution,
     formulaire_financement,
@@ -14,31 +16,61 @@ from projet_achat.ui import (
 def main():
     st.header("Paramètres de la simulation", icon="🎛️")
 
-    with st.expander(label="Le bien", type="step"):
-        dict_bien = formulaire_bien.main()
+    dict_tabs = {
+        "1. Ma situation": formulaire_situation.main,
+        "2. Le bien": formulaire_bien.main,
+        "3. Le financement": formulaire_financement.main,
+        "4. La possession": formulaire_possession.main,
+        "5. L'évolution": formulaire_evolution.main,
+    }
 
-    with st.expander(label="Le financement", type="step"):
-        dict_financement = formulaire_financement.main()
+    def verifier_affichage_resultats() -> None:
+        titre_tab = st.session_state.tab_parametres
 
-    with st.expander(label="La situation", type="step"):
-        dict_situation = formulaire_situation.main()
+        if "tab_parametres_consultes" not in st.session_state:
+            st.session_state["tab_parametres_consultes"] = {
+                next(iter(dict_tabs.keys()))
+            }
 
-    with st.expander(label="La possession", type="step"):
-        dict_possession = formulaire_possession.main()
+        if titre_tab not in st.session_state["tab_parametres_consultes"]:
+            logger.info(
+                f"Consultation du formulaire '{titre_tab}' pour la première fois."
+            )
 
-    with st.expander(label="L'évolution", type="step"):
-        dict_evolution = formulaire_evolution.main()
+            st.session_state["tab_parametres_consultes"] |= {titre_tab}
 
-    parametres = Parametres.from_dict(
-        dict_bien | dict_financement | dict_situation | dict_possession | dict_evolution
+        if not st.session_state["afficher_resultats"] and len(
+            st.session_state["tab_parametres_consultes"]
+        ) == len(dict_tabs):
+            logger.info(
+                "Tous les formulaires ont été consultés. Affichage des résultats."
+            )
+
+            st.session_state["afficher_resultats"] = True
+
+    dict_parametres = {}
+
+    tabs = st.tabs(
+        tabs=list(dict_tabs.keys()),
+        on_change=verifier_affichage_resultats,
+        key="tab_parametres",
     )
+
+    for index_tab, titre_tab in enumerate(dict_tabs.keys()):
+        with tabs[index_tab]:
+            dict_parametres |= dict_tabs[titre_tab]()
+
+    parametres = Parametres.from_dict(dict_parametres)
 
     try:
         parametres.valider()
 
         st.session_state.parametres = parametres
 
-        st.success("Paramètres enregistrés !", icon="✅")
+        st.toast(
+            f"Paramètres enregistrés à {dt.datetime.now().strftime('%H:%M:%S')}",
+            icon="✅",
+        )
 
     except Exception as error:
         logger.error(error)

@@ -1,6 +1,7 @@
 import streamlit as st
 
-from projet_achat.layouts import page_parametres, page_resultats
+from projet_achat.layouts import page_accueil, page_parametres, page_resultats
+from projet_achat.ui.inputs import download_button
 
 
 def main():
@@ -11,29 +12,56 @@ def main():
         initial_sidebar_state="expanded",
     )
 
-    st.title("Projet Achat Immobilier")
+    st.title(body="Projet Achat Immobilier", icon="🏠")
+
+    if "afficher_resultats" not in st.session_state:
+        st.session_state["afficher_resultats"] = False
+
+    pages = {
+        "Naviguer dans l'application :": [
+            st.Page(
+                title="1. Accueil",
+                icon="🏠",
+                page=page_accueil.main,
+                url_path="accueil",
+                default=True,
+            ),
+            st.Page(
+                title="2. Paramètres",
+                icon="🎛️",
+                page=page_parametres.main,
+                url_path="parametres",
+            ),
+            st.Page(
+                title="3. Résultats",
+                icon="📊",
+                page=page_resultats.main,
+                url_path="resultats",
+                visibility="visible"
+                if st.session_state.afficher_resultats
+                else "hidden",
+            ),
+        ]
+    }
+
+    current_page = st.navigation(pages=pages)
 
     with st.sidebar:
-        st.logo(image=r"src\projet_achat\assets\logo-complet.svg", size="large")
+        st.logo(image=r"src\projet_achat\assets\logo-complet.svg", size=100)
 
-        st.html("""
-        <style>
-        /* Cible l'image du logo dans l'en-tête / barre latérale */
-        img.stLogo {
-            margin-top: 60px !important; /* Ajustez cette valeur selon vos besoins */
-            height: 96px !important;
-            max-height: 96px !important;
-            width: auto !important;
-            max-width: 100% !important;
-        }
-        </style>
-        """)
+        st.text(
+            "Vous voulez enregistrer vos paramètres pour les réutiliser plus tard ?"
+        )
 
-        st.space()
+        download_button.main()
 
-        page_parametres.main()
+        st.divider()
 
-    page_resultats.main()
+        st.text("Vous avez déjà un fichier de paramètres ?")
+
+        st.file_uploader(label="Importer un fichier de paramètres", type=["json"])
+
+    current_page.run()
 
 
 if __name__ == "__main__":

@@ -13,8 +13,6 @@ def main() -> dict[str, float]:
     Modulation éventuelle : remboursement anticipé, différé
     """
 
-    st.subheader("2. Le financement")
-
     apport_personnel = st.slider(
         "Apport personnel",
         min_value=0.0,
