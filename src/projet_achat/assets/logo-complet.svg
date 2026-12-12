@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260" role="img" aria-label="Projet Achat, simulateur immobilier">
+<g transform="translate(20 30) scale(3.125)">
+<rect width="64" height="64" rx="14" fill="#0B5D4B"/>
+<path d="M12 31 L32 13 L52 31" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="17" y="34" width="8" height="18" rx="2" fill="#F2B134"/>
+<rect x="28" y="40" width="8" height="12" rx="2" fill="#F2B134"/>
+<rect x="39" y="46" width="8" height="6" rx="2" fill="#F2B134"/>
+</g>
+<text x="250" y="140" font-family="Inter, Helvetica, Arial, sans-serif" font-size="88" font-weight="800" letter-spacing="-2.6" fill="#0F2A24">Projet Achat</text>
+<text x="254" y="190" font-family="Inter, Helvetica, Arial, sans-serif" font-size="26" font-weight="500" letter-spacing="3.6" fill="#4B5B56">SIMULATEUR IMMOBILIER</text>
+</svg>
