@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import streamlit as st
 
 from projet_achat.layouts import page_accueil, page_parametres, page_resultats
@@ -5,9 +7,11 @@ from projet_achat.ui.inputs import download_button
 
 
 def main():
+    icon_path = Path(__file__).parent / "assets" / "logo-icone-64.png"
+
     st.set_page_config(
         page_title="Projet Achat Immobilier",
-        page_icon=r"src\projet_achat\assets\logo-icone-64.png",
+        page_icon=icon_path,
         layout="wide",
         initial_sidebar_state="expanded",
     )
@@ -47,7 +51,9 @@ def main():
     current_page = st.navigation(pages=pages)
 
     with st.sidebar:
-        st.logo(image=r"src\projet_achat\assets\logo-complet.svg", size=100)
+        logo_path = Path(__file__).parent / "assets" / "logo-complet.svg"
+
+        st.logo(image=logo_path, size=100)
 
         st.text(
             "Vous voulez enregistrer vos paramètres pour les réutiliser plus tard ?"
