@@ -3,14 +3,7 @@ from babel.numbers import format_currency
 
 from projet_achat.core.parametres import Parametres
 from projet_achat.core.resultats import Resultats
-
-
-def p_neg(valeur: float) -> str:
-    return f":red[**{format_currency(valeur, currency='EUR', locale='fr_FR')}**]"
-
-
-def p_pos(valeur: float) -> str:
-    return f":green[**{format_currency(valeur, currency='EUR', locale='fr_FR')}**]"
+from projet_achat.ui.utils import p_neg, p_pos
 
 
 def afficher_metriques(resultats: Resultats, parametres: Parametres):
